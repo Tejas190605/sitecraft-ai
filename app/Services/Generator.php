@@ -25,11 +25,11 @@ class Generator {
    $draft[$type]=['title'=>$menus[$type][$idx],'fact_ids'=>array_merge($ids,array_values(array_diff($allowed,$ids))),'visible'=>(bool)$allowed];
   }return ['theme'=>$theme,'sections'=>$draft];
  }
- public static function headings(string $type): array {return match($type){'hero'=>['Welcome','Discover our business','Explore what we offer'],'about'=>['About us','Get to know us','Our business'],'services'=>['What we offer','Our services','Explore our offerings'],'pricing'=>['Pricing','Products & prices','Price list'],'contact'=>['Get in touch','Contact us','Find us'],default=>['Section']};}
+ public static function headings(string $type): array {return match($type){'hero'=>['Welcome','Discover our business','Explore what we offer'],'about'=>['Our story','About us','Our business'],'services'=>['What we offer','Our services','Services & specialties'],'pricing'=>['Menu & pricing','Products & prices','Price list'],'contact'=>['Visit & contact','Contact us','Hours & location'],default=>['Section']};}
  public static function title(string $type): string {return self::headings($type)[0];}
  public function snapshot(Website $site): array {
   $facts=$site->facts()->where('status','approved')->get()->keyBy('id');$sections=[];
-  foreach($site->draft??[] as $type=>$section){if(empty($section['visible']))continue;$items=[];foreach($section['fact_ids']??[] as $id){$f=$facts->get($id);if($f&&in_array($f->field,Evidence::sectionFields($type),true))$items[]=['field'=>$f->field,'value'=>$f->value];}
+  foreach($site->draft??[] as $type=>$section){if(empty($section['visible']))continue;$items=[];$seen=[];foreach($section['fact_ids']??[] as $id){$f=$facts->get($id);if($f&&in_array($f->field,Evidence::sectionFields($type),true)){$dedupKey=$f->field.'|'.Evidence::key($f->field,$f->value);if(isset($seen[$dedupKey]))continue;$seen[$dedupKey]=true;$items[]=['field'=>$f->field,'value'=>$f->value];}}
    if($items||$type==='hero')$sections[$type]=['title'=>$section['title'],'items'=>$items];
   }
   return ['name'=>$facts->firstWhere('field','name')?->value??$site->name,'city'=>$facts->firstWhere('field','city')?->value??null,'theme'=>$site->theme,'sections'=>$sections,'photos'=>$site->sources()->where('approved',true)->whereIn('mime',['image/jpeg','image/png','image/webp'])->pluck('id')->all()];

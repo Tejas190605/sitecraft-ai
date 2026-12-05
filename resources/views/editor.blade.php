@@ -91,8 +91,9 @@
     <div class="row between" style="margin-bottom:12px">
       <h2 style="margin:0">Live draft preview</h2>
       <div class="row">
-        <button type="button" class="secondary sm" onclick="document.getElementById('preview').style.width='100%'">Desktop</button>
-        <button type="button" class="secondary sm" onclick="document.getElementById('preview').style.width='min(100%, 390px)'">Mobile</button>
+        <button type="button" id="btn-desktop" class="quiet sm" onclick="const f=document.getElementById('preview');f.style.width='100%';this.className='quiet sm';document.getElementById('btn-mobile').className='secondary sm'">Desktop</button>
+        <button type="button" id="btn-mobile" class="secondary sm" onclick="const f=document.getElementById('preview');f.style.width='min(100%, 390px)';this.className='quiet sm';document.getElementById('btn-desktop').className='secondary sm'">Mobile</button>
+        <button type="button" class="secondary sm" onclick="document.getElementById('preview').contentWindow.location.reload()">Refresh</button>
       </div>
     </div>
     <div class="preview-frame-wrap">

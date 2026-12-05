@@ -16,7 +16,14 @@
   - `section regeneration only updates target section`
   - `photo upload and public access control`
   - `provider errors and ungrounded facts handled gracefully`
-- **MySQL Migration (`php artisan migrate:status`):** `2026_12_04_000000_create_sitecraft_tables` — `[1] Ran`
+- **MySQL Migrations (`php artisan migrate:status`):**
+  - `2026_12_04_000000_create_sitecraft_tables` — `[1] Ran`
+  - `2026_12_05_000000_create_sessions_table` — `[2] Ran` (non-destructive)
+- **Dependency Security (`composer audit`):** `No security vulnerability advisories found.`
+- **Production Endpoint Checks (HTTP 200):**
+  - `https://sitecraft-ai-production.up.railway.app/` — `200`
+  - `https://sitecraft-ai-production.up.railway.app/up` — `200`
+  - `https://sitecraft-ai-production.up.railway.app/s/blue-tokai-coffee-roasters-aerocity-zn6rjpv` — `200`
 
 ## Live API Verification (Executed)
 - **Tavily Search & Extract:** Verified live HTTP 200 responses (`search` returned 6 candidate sources for *Blue Tokai Coffee Roasters New Delhi*; `extract` retrieved 3,495 bytes of source content).

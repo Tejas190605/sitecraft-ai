@@ -49,7 +49,7 @@
           <button type="submit">Search the web</button>
         </form>
       </div>
-      <p class="muted">Search results may include similarly named businesses. Verify city, address, and official links before confirming a source. Blocked links can be replaced with pasted text or a screenshot.</p>
+      <p class="muted">Search results may include similarly named businesses. Verify city, address, and official links against <strong>{{ $site->name }}</strong> ({{ $site->city ?? 'city not specified' }}) before confirming a source. Blocked links can be replaced with pasted text or a screenshot.</p>
 
       @forelse($sources as $s)
         <article class="item">

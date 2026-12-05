@@ -79,16 +79,17 @@ If `php artisan test` is not available with the minimal dependencies, use `vendo
 ## Deployment (Railway or equivalent)
 
 1. Create a GitHub repository and push this project, including composer.lock after installation, excluding `.env`.
-2. Create a Railway project from the repository and add a MySQL service. Configure the application's environment with `APP_ENV=production`, `APP_DEBUG=false`, a freshly generated `APP_KEY`, `APP_URL=https://<your-domain>`, MySQL connection values from the service, `GEMINI_API_KEY`, `GEMINI_MODEL`, `TAVILY_API_KEY`, `SESSION_DRIVER=file`, `CACHE_STORE=file` and `QUEUE_CONNECTION=sync`.
+2. Create a Railway project from the repository and add a MySQL service. Configure the application's environment with `APP_ENV=production`, `APP_DEBUG=false`, a freshly generated `APP_KEY`, `APP_URL=https://<your-domain>`, MySQL connection values from the service, `GEMINI_API_KEY`, `GEMINI_MODEL`, `TAVILY_API_KEY`, `SESSION_DRIVER=database`, `SESSION_SECURE_COOKIE=true`, `CACHE_STORE=file` and `QUEUE_CONNECTION=sync`.
 3. Set PHP web root to `public/` using the host's Laravel/PHP configuration. Follow https://railway.com/guides/laravel . Run `php artisan migrate --force` in the deployment environment. If auto-detection fails, follow the host's PHP deployment instructions rather than exposing the entire repository.
 4. Generate a public domain; set APP_URL to that domain. Open `/up`, register, build a website and verify the live URL in a private browser. Use a persistent session store or database sessions for multi-instance deployments; file sessions are sufficient for a single-instance demo.
 5. Keep the deployment active for the review period. Verify the provider account limits and hosting costs.
 
 ## Submission links
 
-- GitHub repository: **Add actual URL after pushing**
-- Deployed application: **Add actual URL after deployment**
-- Five-minute demo: **Add actual URL after recording/uploading**
+- GitHub repository: https://github.com/Tejas190605/sitecraft-ai
+- Deployed application: https://sitecraft-ai-production.up.railway.app/
+- Sample generated website: https://sitecraft-ai-production.up.railway.app/s/blue-tokai-coffee-roasters-aerocity-zn6rjpv
+- Five-minute demo: **Add unlisted video URL after recording**
 
 See `DECISIONS.md` and `DEMO_GUIDE.md`. Do not submit placeholders as if they were completed deliverables.
 
