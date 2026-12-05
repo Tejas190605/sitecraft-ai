@@ -184,7 +184,7 @@
       border-radius: var(--card-radius);
       padding: 20px;
       overflow-wrap: anywhere;
-      white-space: pre-wrap;
+      white-space: normal;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
     }
     .fact small {
